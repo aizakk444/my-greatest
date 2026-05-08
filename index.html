@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My greatest love</title>
+  <meta name="description" content="A heartfelt apology page with a special message and a responsive video gallery." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --card: #111217;
+      --text: #f6f7fb;
+      --muted: #c9ccdc;
+      --accent: #ff5a79;
+      --accent-2: #7c4dff;
+      --ring: rgba(255, 90, 121, .5);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 24px;
+      --maxw: 1100px;
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Poppins, system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+
+    .container{width: min(92vw, var(--maxw)); margin-inline:auto}
+
+    /* Header */
+    header{
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: saturate(120%) blur(8px);
+      background: rgba(11,12,16,0.9);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav{display:flex; gap:12px; align-items:center; justify-content:space-between; padding:14px 0;}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:800}
+    .logo{width:36px; height:36px; border-radius:12px; display:grid; place-items:center; font-weight:800; background: linear-gradient(135deg, var(--accent), var(--accent-2));}
+    .actions{display:flex; gap:10px; align-items:center}
+    button{cursor:pointer; border:0; color:var(--text); background:var(--accent); padding:10px 14px; border-radius:14px; font-weight:600; transition:.2s transform ease;}
+    button:active{transform: translateY(1px)}
+
+    /* Hero */
+    .hero{padding: clamp(36px, 6vw, 72px) 0 12px}
+    .hero-card{display:grid; gap:18px; padding: clamp(20px, 4vw, 36px); background: rgba(17,18,23,0.9); border-radius: var(--radius); box-shadow: var(--shadow);}
+    .eyebrow{font-size:.9rem; color:var(--muted); letter-spacing:.25em; text-transform:uppercase}
+    .title{font-size: clamp(28px, 4.5vw, 54px); line-height:1.15; font-weight:800;}
+    .pulse{display:inline-grid; place-items:center; width:38px; height:38px; margin-left:8px; border-radius:12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); position:relative;}
+    .pulse::after{content:""; position:absolute; inset:0; border-radius:inherit; animation: ping 1.8s infinite ease-out; box-shadow: 0 0 0 0 var(--ring);}
+    @keyframes ping{to{box-shadow: 0 0 0 22px rgba(255,90,121,0)}}
+
+    .hero p{color:var(--muted); font-size: clamp(14px, 1.6vw, 18px)}
+
+    /* Expandable text */
+    #more-text { 
+      max-height: 0; 
+      overflow: hidden; 
+      transition: max-height 0.7s ease; 
+    }
+    #more-text.open { 
+      max-height: none; /* FIXED: show full message without being cut */
+    }
+    #toggle-message {
+      margin-top: 10px;
+      background: var(--accent-2);
+    }
+
+    /* Gallery */
+    .section{padding: clamp(24px, 5vw, 48px) 0}
+    .section h2{font-size: clamp(22px, 3.4vw, 36px); margin:0 0 14px}
+    .muted{color:var(--muted)}
+
+    .grid{display:grid; gap:16px; grid-template-columns: repeat(12, 1fr);}
+    .col{grid-column: span 12; background: rgba(17,18,23,0.8); border-radius:20px; overflow:hidden; display:grid; place-items:center;}
+    @media (min-width: 640px){ .col{grid-column: span 6} }
+    @media (min-width: 960px){ .col{grid-column: span 4} }
+
+    .video-wrap{aspect-ratio: 9/16; width:100%; display:grid; place-items:center;}
+    .video-wrap video{width:100%; height:100%; object-fit:cover; border-radius:12px;}
+
+    /* Floating Sorry */
+    .floating-text{ position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+    .floating-text span{
+      position:absolute; bottom:-40px; font-size:1.5rem; font-weight:800; color:rgba(255,90,121,0.9);
+      animation: rise 8s linear forwards;
+      user-select:none;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.45);
+      transform-origin: center;
+      white-space: nowrap;
+    }
+    @keyframes rise{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-110vh) scale(1.6);opacity:0}}
+
+    /* Modal */
+    .modal{position: fixed; inset:0; display:none; place-items:center; z-index:50;}
+    .modal.active{display:grid;}
+    .modal .backdrop{position:absolute; inset:0; background:rgba(0,0,0,.6);}
+    .dialog{position:relative; max-width:600px; padding:32px; border-radius:20px; background:#181a23; box-shadow:var(--shadow); text-align:center; animation: fadeIn .4s ease forwards;}
+    @keyframes fadeIn{from{opacity:0; transform:translateY(20px)}to{opacity:1; transform:translateY(0)}}
+    .typing{font-size:1.1rem; color:var(--text); white-space:pre-wrap; min-height:140px; text-align:left;}
+    .close{position:absolute; top:10px; right:10px; background:#20222e; border-radius:8px; padding:4px 8px;}
+
+    footer{opacity:.8; padding:36px 0; text-align:center; color:var(--muted)}
+
+    /* Hide gallery initially */
+#grid {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.8s ease;
+}
+#grid.open {
+  max-height: 2000px; /* big enough to fit videos */
+}
+#toggle-gallery {
+  margin-bottom: 16px;
+  background: var(--accent-2);
+}
+
+  </style>
+</head>
+<body>
+  <!-- rest of your HTML stays the same -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I'm Sorry</title>
+  <meta name="description" content="A heartfelt apology page with a special message and a responsive video gallery." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #ee9ca7;
+      --card: #111217;
+      --text: #f6f7fb;
+      --muted: #c9ccdc;
+      --accent: #ff5a79;
+      --accent-2: #7c4dff;
+      --ring: rgba(255, 90, 121, .5);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 24px;
+      --maxw: 1100px;
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Poppins, system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+
+    .container{width: min(92vw, var(--maxw)); margin-inline:auto}
+
+    /* Header */
+    header{
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: saturate(120%) blur(8px);
+      background: rgba(11,12,16,0.9);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav{display:flex; gap:12px; align-items:center; justify-content:space-between; padding:14px 0;}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:800}
+    .logo{width:36px; height:36px; border-radius:12px; display:grid; place-items:center; font-weight:800; background: linear-gradient(135deg, var(--accent), var(--accent-2));}
+    .actions{display:flex; gap:10px; align-items:center}
+    button{cursor:pointer; border:0; color:var(--text); background:var(--accent); padding:10px 14px; border-radius:14px; font-weight:600; transition:.2s transform ease;}
+    button:active{transform: translateY(1px)}
+
+    /* Hero */
+    .hero{padding: clamp(36px, 6vw, 72px) 0 12px}
+    .hero-card{display:grid; gap:18px; padding: clamp(20px, 4vw, 36px); background: rgba(17,18,23,0.9); border-radius: var(--radius); box-shadow: var(--shadow);}
+    .eyebrow{font-size:.9rem; color:var(--muted); letter-spacing:.25em; text-transform:uppercase}
+    .title{font-size: clamp(28px, 4.5vw, 54px); line-height:1.15; font-weight:800;}
+    .pulse{display:inline-grid; place-items:center; width:38px; height:38px; margin-left:8px; border-radius:12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); position:relative;}
+    .pulse::after{content:""; position:absolute; inset:0; border-radius:inherit; animation: ping 1.8s infinite ease-out; box-shadow: 0 0 0 0 var(--ring);}
+    @keyframes ping{to{box-shadow: 0 0 0 22px rgba(255,90,121,0)}}
+
+    .hero p{color:var(--muted); font-size: clamp(14px, 1.6vw, 18px)}
+
+    /* Expandable text */
+    #more-text { 
+      max-height: 0; 
+      overflow: hidden; 
+      transition: max-height 0.7s ease; 
+    }
+    #more-text.open { 
+      max-height: none; /* FIXED: show full message without being cut */
+    }
+    #toggle-message {
+      margin-top: 10px;
+      background: var(--accent-2);
+    }
+
+    /* Gallery */
+    .section{padding: clamp(24px, 5vw, 48px) 0}
+    .section h2{font-size: clamp(22px, 3.4vw, 36px); margin:0 0 14px}
+    .muted{color:var(--muted)}
+
+    .grid{display:grid; gap:16px; grid-template-columns: repeat(12, 1fr);}
+    .col{grid-column: span 12; background: rgba(17,18,23,0.8); border-radius:20px; overflow:hidden; display:grid; place-items:center;}
+    @media (min-width: 640px){ .col{grid-column: span 6} }
+    @media (min-width: 960px){ .col{grid-column: span 4} }
+
+    .video-wrap{aspect-ratio: 9/16; width:100%; display:grid; place-items:center;}
+    .video-wrap video{width:100%; height:100%; object-fit:cover; border-radius:12px;}
+
+    /* Floating Sorry */
+    .floating-text{ position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 10; }
+    .floating-text span{
+      position:absolute; bottom:-40px; font-size:1.5rem; font-weight:800; color:rgba(255,90,121,0.9);
+      animation: rise 8s linear forwards;
+      user-select:none;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.45);
+      transform-origin: center;
+      white-space: nowrap;
+    }
+    @keyframes rise{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-110vh) scale(1.6);opacity:0}}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  z-index: 50;
+}
+
+.modal.active {
+  display: grid;
+}
+
+.modal .backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+}
+
+/* FIXED: scrollable message box */
+.dialog {
+  position: relative;
+  max-width: 600px;
+
+  /* ADD THESE ↓↓↓ */
+  max-height: 80vh;
+  overflow-y: auto;
+
+  padding: 32px;
+  border-radius: 20px;
+  background: #181a23;
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: fadeIn .4s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+
+.typing {
+  font-size: 1.1rem;
+  color: var(--text);
+  white-space: pre-wrap;
+  min-height: 140px;
+  text-align: left;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #20222e;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+footer {
+  opacity: .8;
+  padding: 36px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Light theme popup */
+.site-alert {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.site-alert.hidden { display: none; }
+
+.alert-box {
+  background: #fff;
+  color: #333;
+  padding: 28px;
+  border-radius: 16px;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  animation: fadeIn 0.4s ease;
+}
+
+.alert-box h2 {
+  margin-top: 0;
+  color: #ff5a79;
+}
+
+.alert-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.alert-actions a,
+.alert-actions button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.alert-actions a {
+  background: #7c4dff;
+  color: #fff;
+}
+
+.alert-actions button {
+  background: #eee;
+  color: #333;
+}
+
+.alert-actions button:hover { background: #ddd; }
+.alert-actions a:hover { background: #6a3de0; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+/* Bubble Button */
+.bubble-btn {
+background: #ff8fcf;
+color: white;
+border-radius: 30px;
+padding: 10px 20px;
+font-size: 18px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+transition: 0.2s;
+}
+
+
+.bubble-btn:hover {
+background: #ff6fbf;
+transform: scale(1.05);
+}
+
+.center-btn-flex {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+    
+  </style>
+</head>
+<body>
+
+
+<!-- Popup Alert Modal -->
+<div id="site-alert" class="site-alert">
+  <div class="alert-box">
+    <h2>Hi Jane 💗</h2>
+    <p>
+      I just want to treasure our sweet memories Together.  
+      You can continue to read / watch Our Memories Diary.
+    </p>
+    <div class="alert-actions">
+      <a href="https://zaaaacck.github.io/unsent/" target="_blank"> Continue Our Memories Diary</a>
+            <a href="https://isaacjohnelnar.github.io/voice-message/" target="_blank">May 02, 2026</a>
+      <button id="close-alert">Close</button> 
+
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- rest of your HTML stays the same -->
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">💗</div>
+        <div>Hello, <span id="name-slot">Jane</span></div>
+      </div>
+      <div class="actions">
+        <button id="open-message">new message December 02, 2025</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-card">
+        <div class="eyebrow">from me to you</div>
+        <h1 class="title">New Message <span class="pulse">💞</span></h1>
+
+        <!-- Short preview -->
+        <p id="preview-text">
+          It’s been 2 months and 7 days
+          <span id="dots">...</span>
+        </p>
+
+        <!-- Hidden full message -->
+        <p id="more-text">
+          <!-- put your full long message here -->
+           simula nung ni-reject mo ako. Honestly, ang sakit pa rin. May mga araw na hopeful ako, pero may mga oras din na sobrang hopeless na. Pero kahit ganun, ikaw pa rin ang iniintindi ko. Pinapalawak ko yung isip ko para mas maintindihan yung sitwasyon — dahil baka yun yung tingin mong makakabuti para sa’yo.
+
+Hanggang ngayon, hindi ko pa rin alam kung ano talaga yung main reason. Ang dami kong naiisip na negative pero pinipili ko na lang isantabi lahat. Nagfo-focus ako sa work at sa family — kahit ang hirap — pero nandito pa rin ako sa point kung saan mo ako iniwan. And to be honest, ni hindi ko maintindihan bakit patuloy pa rin kitang minamahal, ginugusto, at inaasahan… kahit ang dami nang dahilan para bitawan ka.
+
+Umaasa pa rin ako na baka mabigyan pa natin ng chance ang isa’t isa. Pero mukhang wala na talaga — lalo na nung nagbigay ako ng letter, at nung pagkikita natin last Sunday. Ayaw naman kitang pilitin. Akala ko dadamayan lang ako ng tropa pero nandun ka rin pala, kaya hindi ako nakapag-start ng conversation kahit gustong-gusto ko. Sobrang sakit pa kasi. Pero kahit umiwas ako, totoo — gusto pa rin kita, gusto pa rin kitang kausapin. Pero sa mga galaw mo, naramdaman ko na kailangan ko nang umatras.
+
+Nung August naman — birthday month mo. First Sunday ng buwan, dun ko talaga naramdaman na iniiwasan mo na ako. Kahit sa simpleng paglapit ko sayo sa simbahan, napansin kong lumayo ka pa ng konti. Dati ko pa yung na-o-observe, lalo na pag magkasama tayo in person, pero pinili ko na lang i-ignore. Pinilit ko isipin na okay pa tayo, pero ayun… nangyari yung hindi ko inakala.
+
+Sigurado ako sa’yo. Dinala na kita sa mga pinaka-safe kong lugar — pati sa puntod ni Papa, kung saan ako tumatakbo pag magulo na lahat. Ikaw lang ang babaeng dinala ko dun, kasi akala ko talaga ikaw na yung para sa habang buhay. Pero bago pa magsimula ang lahat, binitawan mo na ako. And I get it… kasi ligaw stage lang naman tayo — either magiging tayo o mare-reject ako.
+
+Nasabi ko na halos lahat. Ayokong maging parang goodbye letter ’to, kasi may part pa rin sa’kin na umaasa… pero at the same time hopeless na rin. Yung pagmamahal ko sa’yo, nandyan pa rin — hindi nagbago. Siguro masasanay na lang ako na wala ka.
+
+Good luck sa life natin. Alam kong marami pa tayong kailangan pag-sikapan, hindi lang tungkol sa love. Sana someday, kahit imposible ngayon, mahanap pa rin natin yung daan pabalik sa isa’t isa.
+
+Ginawa ko ’tong message kasi ngayon yung araw — yung date — na binigyan mo ako ng chance na manligaw sa’yo. Almost 6 months na sana tayo… pero siguro will ni God na may kailangan pa tayong matutunan na magkahiwalay muna.
+
+Siguro yung lesson ko dito: hindi masama ang patuloy na sumubok, kahit parang imposible. Dahil matagal na talaga kitang crush, at oo — baliw ako sa’yo (in a good way). Sana ma-read mo ’to.
+
+I miss you, Jane.
+I love chicken nuggets.
+        </p>
+
+        <!-- Toggle button -->
+        <button id="toggle-message">Read more</button>
+      </div>
+    </section>
+
+<!-- Video Gallery -->
+<section id="gallery" class="section container">
+  <h2>Video Gallery</h2>
+  <p class="muted">Some moments I saved for you.</p>
+
+  <!-- Toggle button -->
+  <button id="toggle-gallery">Show Videos</button>
+
+  <!-- Hidden gallery -->
+  <div id="grid" class="grid">
+    <article class="col"><div class="video-wrap"><video src="1.mp4" controls muted loop playsinline preload="metadata"></video></div></article>
+    <article class="col"><div class="video-wrap"><video src="2.mp4" controls muted loop playsinline preload="metadata"></video></div></article>
+    <article class="col"><div class="video-wrap"><video src="3.mp4" controls muted loop playsinline preload="metadata"></video></div></article>
+    <article class="col"><div class="video-wrap"><video src="4.mp4" controls muted loop playsinline preload="metadata"></video></div></article>
+    <article class="col"><div class="video-wrap"><video src="5.mp4" controls muted loop playsinline preload="metadata"></video></div></article>
+    <article class="col"><div class="video-wrap"><video src="6.mp4" controls muted loop playsinline preload="metadata"></video></div></article>
+    <article class="col"><div class="video-wrap"><video src="7.mp4" controls muted loop playsinline preload="metadata"></video></div></article>
+    <article class="col"><div class="video-wrap"><video src="8.mp4" controls muted loop playsinline preload="metadata"></video></div></article>
+    <article class="col"><div class="video-wrap"><video src="9.mp4" controls muted loop playsinline preload="metadata"></video></div></article>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Floating Sorry -->
+  <div class="floating-text"></div>
+
+  <!-- Special Message Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="backdrop" data-close></div>
+    <div class="dialog">
+      <button class="close" data-close aria-label="Close">✕</button>
+      <h3>A Special Message</h3>
+      <div id="typing" class="typing"></div>
+    </div>
+  </div>
+
+
+      <!-- More Pages Section -->
+    <section id="more-pages" class="section container">
+      <h2>More Pages</h2>
+      <p class="muted">Explore other pages I made.</p>
+
+      <div class="grid">
+        <article class="col">
+          <a href="https://johnprogrammerph.github.io/confession/" target="_blank" style="display:block; padding:20px; text-align:center; text-decoration:none; color:var(--text);">
+            💌 Confession Website
+          </a>
+        </article>
+
+        <article class="col">
+          <a href="https://johnprogrammerph.github.io/memories/" target="_blank" style="display:block; padding:20px; text-align:center; text-decoration:none; color:var(--text);">
+            📸 Memories Page
+          </a>
+        </article>
+
+        <article class="col">
+          <a href="https://johnprogrammerph.github.io/happy-birthday-Jane/" target="_blank" style="display:block; padding:20px; text-align:center; text-decoration:none; color:var(--text);">
+            ✉️ Greatings Cards
+          </a>
+        </article>
+
+        <article class="col">
+          <a href="https://johnprogrammerph.github.io/100--reason/" target="_blank" style="display:block; padding:20px; text-align:center; text-decoration:none; color:var(--text);">
+            💕 100 Reasons Why I Love You
+          </a>
+        </article>
+
+<article class="col">
+          <a href="https://zaaaacck.github.io/message/" target="_blank" style="display:block; padding:20px; text-align:center; text-decoration:none; color:var(--text);">
+    😶 Unsent
+  </a>
+</article>
+
+
+
+<article class="col">
+  <a href="https://johnprogrammerph.github.io/month/" target="_blank" style="display:block; padding:20px; text-align:center; text-decoration:none; color:var(--text);">
+    📅 September
+  </a>
+</article>
+      </div>
+    </section>
+
+
+    <div class="center-btn-flex">
+  <button class="bubble-btn" onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSc_GvVl_yknFdC5dKaqCFPd4h-VtgcmMbK5iDLPFsxiAeysFw/viewform?usp=sf_link','_blank')">💬 Message</button>
+</div>
+
+  <footer>
+    <div class="container">Made with sincerity and a thousand apologies. 💗</div>
+  </footer>
+
+  <script>
+    // Floating Sorry words
+    const floating = document.querySelector('.floating-text');
+    function createSorry(){
+      const span = document.createElement('span');
+      span.textContent = 'SORRY';
+      span.style.left = Math.random()*100 + 'vw';
+      span.style.fontSize = (18+Math.random()*28)+'px';
+span.style.color = '#fff'; // Pure white
+      span.style.animationDuration = (5+Math.random()*6)+'s';
+      span.style.transform = 'rotate(' + (Math.random()*40 - 20) + 'deg)';
+      floating.appendChild(span);
+      setTimeout(()=> span.remove(), (parseFloat(getComputedStyle(span).animationDuration) * 1000) + 500);
+    }
+    for(let i=0;i<6;i++){ setTimeout(createSorry, i*300); }
+    setInterval(createSorry, 700);
+
+    // Expandable text
+    const btn = document.getElementById("toggle-message");
+    const moreText = document.getElementById("more-text");
+    const dots = document.getElementById("dots");
+    btn.addEventListener("click", () => {
+      if (moreText.classList.contains("open")) {
+        moreText.classList.remove("open");
+        dots.style.display = "inline";
+        btn.textContent = "Read more";
+      } else {
+        moreText.classList.add("open");
+        dots.style.display = "none";
+        btn.textContent = "Read less";
+      }
+    });
+
+    // Modal typing effect
+    const modal = document.getElementById('modal');
+    const openBtn = document.getElementById('open-message');
+    const typingEl = document.getElementById('typing');
+    const message = `Hi, hindi ko alam ano pa mga sasabihin ko 
+    words dahil samot saring mga salita na nasabi at na sulat 
+    ko before about you nakaka umay na kung iisipin pero eto 
+    parin ako patuloy na gumagawa neto sulat not totally every 
+    day naman like everytime lang siguro may special like today 
+    this is the number day na you gave me the chance na ligawan 
+    ka sa unexpected day. That day is May 02, 2025 and  it's 
+    exactly 7 months na sana ako nanliligaw pero it all happened 
+    and it almost 3 months and 6days na simula nung pina stop 
+    moko manliligaw and i think it's been month simula nung nag 
+    ka usap tayo at nag kita narin dami ko talaga gusto tanong 
+    sayo pero sobrang nahihiya nako mag approach sayo dahil ayaw 
+    mo na talaga at ayaw ko narin talaga ipag pilitan sarili ko 
+    hiyang hiya nako sayo kung ano ano pinag sasabi ko at pag 
+    send sayo sobrang nag beg pa ako na ayusin gumawa pa ako ng 
+    iba't ibang klase ng website para iparating sayo lahat ng 
+    gusto ko sabihin at kung ano ano pa I'm really sorry for 
+    everything sa lalo na sa pag mamakaawa ko sayo or beg na 
+    ayusin na una palang na pag usapan naman na natin at sinabi 
+    mo na sakin wag ako nag beg and also I'm really sorry dahil 
+    hindi ko na work yung chance na binigay mo hindi ko napanatili 
+    yung sayang meron tayo yung pag level up ng relationship natin 
+    Hindi ko nagawa na stock ako at nasanay sa ganon nalang yung 
+    cycle at dun nag sawa ka honestly ako na mismo nag sasabi at 
+    una palang sinabi ko naman na boring talaga ako tao wala 
+    thrill pag ako kasama mo and siguro din hindi ko pa talaga 
+    alam pano yung proper way to court a girl and also siguro try 
+    mo lang din talaga maging ready at sure na pumasok sa relationship 
+    pero ayun nga hindi ko na work out. Pero hindi ko parin Talaga 
+    totally alam ano pinaka main reason mo hindi pa tayo nag kaka 
+    usap personally about us hindi pa natin na clear sa bawat isa 
+    kung ano naging problem. isang malaki tanong parin sakin yun at 
+    patuloy ako kina kain ng mga tanong nayan pero wala ayaw ko naman 
+    pilitin ka sabihin lahat siguro hahayaan ko nalang lahat pero 
+    sinabi mo naman na kaka usapin mo naman ako but not now. umaasa 
+    parin ako na mangyari yan hindi man tayo mag work 
+    back together but atleast i know the reason and wala na tanong 
+    na dapat pa balikan at lagi isipin so yun lang naman 
+    at the same time galit sa sarili dahil i failed na maging future 
+     boyfriend mo hindi ko na patunayan Sarili ko sayo at na punta tayo 
+     sa ganito pero wala e ngyari na i hope someday mapatawad ko sarili 
+     ko sa mga nagyari satin at siguro sa tanong sa isipan ko yung 
+     magiging way for that. I really miss you my baby nagiging hopeless 
+     nako mabibigyan pa ng pag kakataon yung nasimulan natin but at same 
+     time i really hope and praying na bigyan himala lahat dahil ayun 
+     nalang Talaga yung kaya ko panghawakan at also lumayo at give you 
+     space and give way, na wala tao na iisipin. I hope you doing good 
+     wala ka sakit at sana lagi na complete sleep mo na care mo na 
+     maayos self mo pero alam ko naman magagawa mo yun dahil bago pa 
+     kita makilala isa kana strong independent woman hindi mo rin need 
+     ng guy to take care of you and remind you everyday na alagaan mo 
+     sarili mo kuamin ka on time. But i hope someday hayaan mo ulit 
+     alagaan kita ulit na ma remind ka everyday for everything lalo 
+     na sa mga necessity or important things so yun lang naman i 
+     really miss you Jane and you know that I love chicken nuggets,❤️.`;
+
+    let typingTimer = null;
+    function typeOut(text, el, speed=28){
+      clearTimeout(typingTimer);
+      el.textContent = '';
+      let i=0;
+      function tick(){
+        if(i<=text.length){
+          el.textContent = text.slice(0,i++);
+          typingTimer = setTimeout(tick, speed);
+        }
+      }
+      tick();
+    }
+
+    openBtn.addEventListener('click', ()=>{
+      modal.classList.add('active');
+      typeOut(message, typingEl, 24);
+    });
+
+    modal.addEventListener('click', e=>{
+      if(e.target.hasAttribute('data-close')){
+        modal.classList.remove('active');
+        clearTimeout(typingTimer);
+      }
+    });
+
+    // Pause videos when modal opens
+    openBtn.addEventListener('click', ()=>{
+      document.querySelectorAll('video').forEach(v=> v.pause());
+    });
+
+
+    // Gallery toggle
+const galleryBtn = document.getElementById("toggle-gallery");
+const grid = document.getElementById("grid");
+
+galleryBtn.addEventListener("click", () => {
+  if (grid.classList.contains("open")) {
+    grid.classList.remove("open");
+    galleryBtn.textContent = "Show Videos";
+  } else {
+    grid.classList.add("open");
+    galleryBtn.textContent = "Hide Videos";
+  }
+});
+
+
+// Show popup every load
+window.addEventListener("load", () => {
+  document.getElementById("site-alert").classList.remove("hidden");
+});
+
+// Close button
+document.getElementById("close-alert").addEventListener("click", () => {
+  document.getElementById("site-alert").classList.add("hidden");
+});
+
+document.getElementById("unsent-link").addEventListener("click", function(e) {
+  e.preventDefault(); // stop immediate navigation
+});
+  </script>
+</body>
+</html>
+
