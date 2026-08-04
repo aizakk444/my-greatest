@@ -390,7 +390,25 @@ transform: scale(1.05);
   justify-content: center;
   margin-top: 20px;
 }
-    
+
+
+    /* ============================= */
+/* HAPPY BIRTHDAY BUTTON STYLE   */
+/* ============================= */
+.birthday-btn {
+  background: #ff2d2d !important;
+  color: #fff !important;
+  transition: all 0.3s ease;
+}
+
+.birthday-btn:hover {
+  background: #d90000 !important;
+  box-shadow:
+    0 0 10px rgba(255, 0, 0, 0.6),
+    0 0 20px rgba(255, 0, 0, 0.45),
+    0 0 30px rgba(255, 0, 0, 0.3);
+  transform: translateY(-2px) scale(1.05);
+}
   </style>
 </head>
 <body>
@@ -401,14 +419,24 @@ transform: scale(1.05);
   <div class="alert-box">
     <h2>Hi Jane 💗</h2>
     <p>
-      I just want to treasure our sweet memories Together.  
+      I just want to treasure our sweet memories Together.
       You can continue to read / watch Our Memories Diary.
     </p>
-    <div class="alert-actions">
-      <a href="https://zaaaacck.github.io/unsent/" target="_blank"> Continue Our Memories Diary</a>
-            <a href="https://isaacjohnelnar.github.io/voice-message/" target="_blank">May 02, 2026</a>
-      <button id="close-alert">Close</button> 
 
+    <div class="alert-actions">
+      <a href="https://zaaaacck.github.io/unsent/" target="_blank">
+        Continue Our Memories Diary
+      </a>
+
+      <a href="https://isaacjohnelnar.github.io/voice-message/" target="_blank">
+        May 02, 2026
+      </a>
+
+      <a href="https://isaaczacck.github.io/happy-birthday/" target="_blank" class="birthday-btn">
+        🎉HAPPY BIRTHDAY Jane!🎉
+      </a>
+
+      <button id="close-alert">Close</button>
     </div>
   </div>
 </div>
