@@ -344,7 +344,7 @@ footer {
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: all 0.3s ease;
 }
 
 .alert-actions a {
@@ -357,32 +357,57 @@ footer {
   color: #333;
 }
 
-.alert-actions button:hover { background: #ddd; }
-.alert-actions a:hover { background: #6a3de0; }
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
+.alert-actions button:hover {
+  background: #ddd;
 }
 
+.alert-actions a:hover {
+  background: #6a3de0;
+}
 
+/* ============================= */
+/* HAPPY BIRTHDAY BUTTON STYLE   */
+/* ============================= */
+.birthday-btn {
+  background: #ff2d2d !important;
+  color: #fff !important;
+  transition: all 0.3s ease;
+}
 
+.birthday-btn:hover {
+  background: #d90000 !important;
+  box-shadow:
+    0 0 10px rgba(255, 0, 0, 0.6),
+    0 0 20px rgba(255, 0, 0, 0.45),
+    0 0 30px rgba(255, 0, 0, 0.3);
+  transform: translateY(-2px) scale(1.05);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
 /* Bubble Button */
 .bubble-btn {
-background: #ff8fcf;
-color: white;
-border-radius: 30px;
-padding: 10px 20px;
-font-size: 18px;
-box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-transition: 0.2s;
+  background: #ff8fcf;
+  color: white;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: 0.2s;
 }
 
-
 .bubble-btn:hover {
-background: #ff6fbf;
-transform: scale(1.05);
+  background: #ff6fbf;
+  transform: scale(1.05);
 }
 
 .center-btn-flex {
@@ -390,25 +415,34 @@ transform: scale(1.05);
   justify-content: center;
   margin-top: 20px;
 }
-    
-  </style>
+
+</style>
 </head>
 <body>
-
 
 <!-- Popup Alert Modal -->
 <div id="site-alert" class="site-alert">
   <div class="alert-box">
     <h2>Hi Jane 💗</h2>
     <p>
-      I just want to treasure our sweet memories Together.  
+      I just want to treasure our sweet memories Together.
       You can continue to read / watch Our Memories Diary.
     </p>
-    <div class="alert-actions">
-      <a href="https://zaaaacck.github.io/unsent/" target="_blank"> Continue Our Memories Diary</a>
-            <a href="https://isaacjohnelnar.github.io/voice-message/" target="_blank">May 02, 2026</a>
-      <button id="close-alert">Close</button> 
 
+    <div class="alert-actions">
+      <a href="https://zaaaacck.github.io/unsent/" target="_blank">
+        Continue Our Memories Diary
+      </a>
+
+      <a href="https://isaacjohnelnar.github.io/voice-message/" target="_blank">
+        May 02, 2026
+      </a>
+
+      <a href="https://aizakk444.github.io/happy-birthday/" target="_blank" class="birthday-btn">
+        🎉HAPPY BIRTHDAY Jane!🎉
+      </a>
+
+      <button id="close-alert">Close</button>
     </div>
   </div>
 </div>
