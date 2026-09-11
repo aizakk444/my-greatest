@@ -1,8 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google Analytics 4 -->
+  <!-- Replace G-XXXXXXXXXX with your real GA4 Measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DKWSJMBQ1T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DKWSJMBQ1T');
+  </script>
   <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="lo.jpg">
+  <link rel="icon" type="image/png" href="lo.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>My greatest love</title>
   <meta name="description" content="A heartfelt apology page with a special message and a responsive video gallery." />
@@ -765,10 +774,96 @@ document.getElementById("close-alert").addEventListener("click", () => {
   document.getElementById("site-alert").classList.add("hidden");
 });
 
-document.getElementById("unsent-link").addEventListener("click", function(e) {
-  e.preventDefault(); // stop immediate navigation
-});
-  </script>
+const unsentLink = document.getElementById("unsent-link");
+if (unsentLink) {
+  unsentLink.addEventListener("click", function(e) {
+    e.preventDefault(); // stop immediate navigation
+  });
+}
+  
+    // ================================
+    // GOOGLE ANALYTICS CUSTOM EVENTS
+    // ================================
+    // These events will appear in GA4 under Reports > Engagement > Events.
+    // They only send when the GA4 tag above is configured with a real G- Measurement ID.
+
+    function trackEvent(eventName, params = {}) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, params);
+      }
+    }
+
+    // Track "Read more / Read less"
+    const analyticsReadMoreBtn = document.getElementById("toggle-message");
+    if (analyticsReadMoreBtn) {
+      analyticsReadMoreBtn.addEventListener("click", () => {
+        trackEvent("message_toggle", {
+          state: moreText && moreText.classList.contains("open") ? "opened" : "closed"
+        });
+      });
+    }
+
+    // Track opening the special message modal
+    if (openBtn) {
+      openBtn.addEventListener("click", () => {
+        trackEvent("special_message_open");
+      });
+    }
+
+    // Track gallery show/hide
+    if (galleryBtn) {
+      galleryBtn.addEventListener("click", () => {
+        trackEvent("video_gallery_toggle", {
+          state: grid && grid.classList.contains("open") ? "opened" : "closed"
+        });
+      });
+    }
+
+    // Track video plays (one event each time a video starts)
+    document.querySelectorAll("video").forEach((video, index) => {
+      video.addEventListener("play", () => {
+        trackEvent("video_play", {
+          video_number: index + 1,
+          video_src: video.getAttribute("src") || ""
+        });
+      });
+    });
+
+    // Track all external/link clicks
+    document.querySelectorAll("a[href]").forEach((link) => {
+      link.addEventListener("click", () => {
+        trackEvent("link_click", {
+          link_text: (link.textContent || "").trim().slice(0, 100),
+          link_url: link.href
+        });
+      });
+    });
+
+    // Track the popup close button
+    const analyticsCloseAlert = document.getElementById("close-alert");
+    if (analyticsCloseAlert) {
+      analyticsCloseAlert.addEventListener("click", () => {
+        trackEvent("welcome_popup_close");
+      });
+    }
+
+    // Optional: track how far a visitor scrolls (25%, 50%, 75%, 90%)
+    const sentScrollMilestones = new Set();
+    window.addEventListener("scroll", () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+
+      const percent = Math.round((window.scrollY / scrollable) * 100);
+      [25, 50, 75, 90].forEach((milestone) => {
+        if (percent >= milestone && !sentScrollMilestones.has(milestone)) {
+          sentScrollMilestones.add(milestone);
+          trackEvent("scroll_depth", { percent: milestone });
+        }
+      });
+    }, { passive: true });
+
+</script>
 </body>
 </html>
 
