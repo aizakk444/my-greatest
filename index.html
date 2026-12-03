@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google Analytics 4 -->
-  <!-- Replace G-XXXXXXXXXX with your real GA4 Measurement ID -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DKWSJMBQ1T"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-DKWSJMBQ1T');
-  </script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="lo.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -426,6 +417,164 @@ footer {
   margin-top: 20px;
 }
 
+
+.christmas-btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #b51225, #7d0718);
+    color: #fff8e7;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border: 2px solid #e8c76a;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(120, 0, 15, 0.3);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Christmas hover effect */
+.christmas-btn:hover {
+    background: linear-gradient(135deg, #146b3a, #064d29);
+    color: #fff4cc;
+    border-color: #f5d77b;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(20, 107, 58, 0.4);
+}
+
+/* Subtle shine */
+.christmas-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.3),
+        transparent
+    );
+    transition: 0.6s;
+}
+
+.christmas-btn:hover::before {
+    left: 130%;
+}
+
+/* From Uiverse.io by ShadowShahriar - https://uiverse.io/ShadowShahriar/nervous-goat-3
+MIT License, Copyright (c) ShadowShahriar (S. Shahriar) */
+
+/* BUTTON WRAPPER */
+.december-button-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MAIN BUTTON */
+.december-button-wrapper .december-rainbow-link {
+    --border-radius: 15px;
+    --border-width: 4px;
+
+    position: relative;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px 32px;
+
+    border: none;
+    border-radius: var(--border-radius);
+
+    background: transparent !important;
+    color: #000000 !important;
+
+    font-family: "Roboto", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none !important;
+
+    outline: none;
+    cursor: pointer;
+
+    box-sizing: border-box;
+    transition: transform 0.2s ease;
+}
+
+/* RAINBOW BORDER */
+.december-button-wrapper .december-rainbow-link::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    padding: var(--border-width);
+    border-radius: var(--border-radius);
+
+    background: conic-gradient(
+        #488cfb,
+        #29dbbc,
+        #ddf505,
+        #ff9f0e,
+        #e440bb,
+        #655adc,
+        #488cfb
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    filter: hue-rotate(0deg);
+
+    animation: december-rainbow-animation 500ms linear infinite;
+    animation-play-state: paused;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* HOVER EFFECT */
+.december-button-wrapper .december-rainbow-link:hover {
+    background: transparent !important;
+    color: #000000 !important;
+    text-decoration: none !important;
+}
+
+.december-button-wrapper .december-rainbow-link:hover::after {
+    animation-play-state: running;
+}
+
+/* CLICK EFFECT */
+.december-button-wrapper .december-rainbow-link:active {
+    --border-width: 5px;
+    transform: scale(0.98);
+}
+
+/* LINK STATES */
+.december-button-wrapper .december-rainbow-link:visited,
+.december-button-wrapper .december-rainbow-link:focus {
+    background: transparent !important;
+    color: #000000 !important;
+    text-decoration: none !important;
+}
+
+/* RAINBOW ANIMATION */
+@keyframes december-rainbow-animation {
+    to {
+        filter: hue-rotate(360deg);
+    }
+}
 </style>
 </head>
 <body>
@@ -467,7 +616,23 @@ footer {
    ">
   Book of My Reply
 </a>
+<!-- From Uiverse.io by ShadowShahriar - https://uiverse.io/ShadowShahriar/nervous-goat-3
+MIT License, Copyright (c) ShadowShahriar (S. Shahriar) -->
+
+<div class="december-button-wrapper">
+    <a
+        href="https://aizakk444.github.io/dec/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="december-rainbow-link"
+    >
+        <span class="december-rainbow-text">
+            December 02, 2026
+        </span>
+    </a>
+</div>
       
+
       <button id="close-alert">Close</button>
     </div>
   </div>
@@ -774,96 +939,10 @@ document.getElementById("close-alert").addEventListener("click", () => {
   document.getElementById("site-alert").classList.add("hidden");
 });
 
-const unsentLink = document.getElementById("unsent-link");
-if (unsentLink) {
-  unsentLink.addEventListener("click", function(e) {
-    e.preventDefault(); // stop immediate navigation
-  });
-}
-  
-    // ================================
-    // GOOGLE ANALYTICS CUSTOM EVENTS
-    // ================================
-    // These events will appear in GA4 under Reports > Engagement > Events.
-    // They only send when the GA4 tag above is configured with a real G- Measurement ID.
-
-    function trackEvent(eventName, params = {}) {
-      if (typeof gtag === "function") {
-        gtag("event", eventName, params);
-      }
-    }
-
-    // Track "Read more / Read less"
-    const analyticsReadMoreBtn = document.getElementById("toggle-message");
-    if (analyticsReadMoreBtn) {
-      analyticsReadMoreBtn.addEventListener("click", () => {
-        trackEvent("message_toggle", {
-          state: moreText && moreText.classList.contains("open") ? "opened" : "closed"
-        });
-      });
-    }
-
-    // Track opening the special message modal
-    if (openBtn) {
-      openBtn.addEventListener("click", () => {
-        trackEvent("special_message_open");
-      });
-    }
-
-    // Track gallery show/hide
-    if (galleryBtn) {
-      galleryBtn.addEventListener("click", () => {
-        trackEvent("video_gallery_toggle", {
-          state: grid && grid.classList.contains("open") ? "opened" : "closed"
-        });
-      });
-    }
-
-    // Track video plays (one event each time a video starts)
-    document.querySelectorAll("video").forEach((video, index) => {
-      video.addEventListener("play", () => {
-        trackEvent("video_play", {
-          video_number: index + 1,
-          video_src: video.getAttribute("src") || ""
-        });
-      });
-    });
-
-    // Track all external/link clicks
-    document.querySelectorAll("a[href]").forEach((link) => {
-      link.addEventListener("click", () => {
-        trackEvent("link_click", {
-          link_text: (link.textContent || "").trim().slice(0, 100),
-          link_url: link.href
-        });
-      });
-    });
-
-    // Track the popup close button
-    const analyticsCloseAlert = document.getElementById("close-alert");
-    if (analyticsCloseAlert) {
-      analyticsCloseAlert.addEventListener("click", () => {
-        trackEvent("welcome_popup_close");
-      });
-    }
-
-    // Optional: track how far a visitor scrolls (25%, 50%, 75%, 90%)
-    const sentScrollMilestones = new Set();
-    window.addEventListener("scroll", () => {
-      const doc = document.documentElement;
-      const scrollable = doc.scrollHeight - window.innerHeight;
-      if (scrollable <= 0) return;
-
-      const percent = Math.round((window.scrollY / scrollable) * 100);
-      [25, 50, 75, 90].forEach((milestone) => {
-        if (percent >= milestone && !sentScrollMilestones.has(milestone)) {
-          sentScrollMilestones.add(milestone);
-          trackEvent("scroll_depth", { percent: milestone });
-        }
-      });
-    }, { passive: true });
-
-</script>
+document.getElementById("unsent-link").addEventListener("click", function(e) {
+  e.preventDefault(); // stop immediate navigation
+});
+  </script>
 </body>
 </html>
 
